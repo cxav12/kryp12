@@ -49,6 +49,7 @@ self.addEventListener('install', event => {
       await caches.delete(CACHE_NAME);
       throw error;
     }
+    await self.skipWaiting();
   })());
 });
 
@@ -66,6 +67,24 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== BASE.origin || !url.pathname.startsWith(BASE.pathname)) return;
   if (url.pathname !== BASE.pathname && url.pathname !== '/ecc/index.php' &&
       !url.pathname.startsWith('/ecc/assets/') && url.pathname !== '/ecc/manifest.json') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const current = await fetch(event.request, { cache: 'no-store' });
+        if (current.ok) {
+          await cache.put(cacheKey(url.href), current.clone());
+          return current;
+        }
+        return await cache.match(cacheKey(url.href)) || current;
+      } catch (error) {
+        const saved = await cache.match(cacheKey(url.href));
+        if (saved) return saved;
+        throw error;
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const saved = await cache.match(cacheKey(url.href));

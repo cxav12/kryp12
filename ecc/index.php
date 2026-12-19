@@ -77,27 +77,29 @@ $match = $query === '' || stripos($searchText, $query) !== false; if ($match) $s
 <?php elseif ($view === 'topic'): ?>
 <a class="back-link" href="<?= eccLink('library') ?>">← All references</a>
 <?php
-$stationGroup = ($slug === 'fire-stations' && is_string($_GET['group'] ?? null)) ? $_GET['group'] : 'station';
-if (!in_array($stationGroup, ['station', 'battalion', 'city'], true)) $stationGroup = 'station';
-$stationGrouping = $stationGroup === 'battalion';
-$stationCityGrouping = $stationGroup === 'city';
+$requestedStationGroup = ($slug === 'fire-stations' && is_string($_GET['group'] ?? null)) ? $_GET['group'] : 'station';
+$stationCityGrouping = $slug === 'fire-stations' && ($requestedStationGroup === 'city' || ($_GET['city'] ?? '0') === '1');
+$stationGroup = in_array($requestedStationGroup, ['station', 'battalion'], true) ? $requestedStationGroup : 'station';
+$stationGrouping = !$stationCityGrouping && $stationGroup === 'battalion';
 $stationCommunityOnly = $slug === 'fire-stations' && ($_GET['community'] ?? '1') !== '0';
 $stationCompact = $slug === 'fire-stations' && ($_GET['compact'] ?? '1') !== '0';
 $highwayCompact = $slug === 'highway-exits' && ($_GET['compact'] ?? '') === '1';
 $referenceSections = $topic['sections'];
-if ($stationGrouping) usort($referenceSections, fn($a, $b) => strcmp($a['battalion'], $b['battalion']) ?: strnatcasecmp($a['heading'], $b['heading']));
 if ($stationCityGrouping) usort($referenceSections, fn($a, $b) => strnatcasecmp(eccStationCommunity($a), eccStationCommunity($b)) ?: strnatcasecmp($a['heading'], $b['heading']));
+elseif ($stationGrouping) usort($referenceSections, fn($a, $b) => strcmp($a['battalion'], $b['battalion']) ?: strnatcasecmp($a['heading'], $b['heading']));
 ?>
 <?php if ($slug === 'fire-stations'): ?>
 <form class="station-group-form scope-form" action="./" method="get">
 <input type="hidden" name="view" value="topic"><input type="hidden" name="topic" value="fire-stations">
 <div class="station-options-row">
-<label class="visually-hidden" for="station-group">Group stations</label><div class="search-row"><select id="station-group" name="group"><option value="station" <?= $stationGroup === 'station' ? 'selected' : '' ?>>By station</option><option value="battalion" <?= $stationGrouping ? 'selected' : '' ?>>By battalion</option><option value="city" <?= $stationCityGrouping ? 'selected' : '' ?>>By city</option></select></div>
+<label class="visually-hidden" for="station-group">Group stations</label><div class="search-row"><select id="station-group" name="group"><option value="station" <?= $stationGroup === 'station' ? 'selected' : '' ?>>By station</option><option value="battalion" <?= $stationGroup === 'battalion' ? 'selected' : '' ?>>By battalion</option></select></div>
 <div class="station-toggle-group">
 <input type="hidden" name="community" value="0">
 <label class="station-detail-toggle" for="station-community"><input id="station-community" type="checkbox" name="community" value="1" <?= $stationCommunityOnly ? 'checked' : '' ?>>Community only</label>
 <input type="hidden" name="compact" value="0">
 <label class="station-detail-toggle" for="station-compact"><input id="station-compact" type="checkbox" name="compact" value="1" <?= $stationCompact ? 'checked' : '' ?>>Compact view</label>
+<input type="hidden" name="city" value="0">
+<label class="station-detail-toggle station-city-toggle" for="station-city"><input id="station-city" type="checkbox" name="city" value="1" <?= $stationCityGrouping ? 'checked' : '' ?>>Group by city</label>
 </div>
 </div>
 <noscript><button class="button" type="submit">Apply options</button></noscript>
@@ -130,7 +132,7 @@ $stationName = eccStationCommunity($s);
 <?php endif; ?>
 <div class="topic-layout"<?= $slug === 'fire-stations' ? ' data-station-card-view' . ($stationCompact ? ' hidden' : '') : '' ?>><article>
 <?php $previousStationGroup = null; foreach ($referenceSections as $s):
-$stationGroupHeading = $stationGrouping ? $s['battalion'] : ($stationCityGrouping ? eccStationCommunity($s) : null);
+$stationGroupHeading = $stationCityGrouping ? eccStationCommunity($s) : ($stationGrouping ? $s['battalion'] : null);
 ?>
 <?php if ($stationGroupHeading !== null && $previousStationGroup !== $stationGroupHeading): $previousStationGroup = $stationGroupHeading; ?><h2 class="battalion-heading"><?= eccEscape($previousStationGroup) ?></h2><?php endif; ?><section class="panel reference-section"><h2><?= eccEscape($s['heading']) ?></h2><?php if (isset($s['text'])): ?><p<?= $slug === 'fire-stations' ? ' data-station-detail' . ($stationCommunityOnly ? ' hidden' : '') : '' ?>><?= nl2br(eccEscape($s['text'])) ?></p><?php endif; ?><?php if ($highwayCompact && !empty($s['items'])): ?>
 <ul class="condensed-exits" role="list">

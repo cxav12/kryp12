@@ -113,6 +113,7 @@ body.map-open { overflow: hidden; }
 .station-options-row select { padding-inline: 12px 34px; background-position: right 12px center; }
 .station-options-row .station-detail-toggle { justify-content: center; margin: 0; padding: 10px 12px; gap: 8px; }
 .station-toggle-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.station-city-toggle { grid-column: 1 / -1; }
 
 .compact-station-panel { padding-block: 12px; }
 .compact-station-list { list-style: none; margin: 0; padding: 0; }
@@ -123,8 +124,10 @@ body.map-open { overflow: hidden; }
 .compact-station-identity span, .compact-station-battalion { color: var(--muted); font-size: .88rem; }
 .compact-station-battalion { text-align: right; }
 
-@media (min-width: 600px) {
-  .station-options-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+@media (min-width: 760px) {
+  .station-options-row { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .station-toggle-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .station-city-toggle { grid-column: auto; }
 }
 
 main.topic-page > .back-link { display: flex; }

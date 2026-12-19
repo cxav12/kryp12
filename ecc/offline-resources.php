@@ -19,10 +19,12 @@ foreach (eccLoadTopics() as $topic) {
         $resources[] = './?' . http_build_query(['view' => $view, 'topic' => $topic['slug']]);
     }
     if ($topic['slug'] === 'fire-stations') {
-        foreach (['station', 'battalion', 'city'] as $group) {
-            foreach (['0', '1'] as $community) {
-                foreach (['0', '1'] as $compact) {
-                    $resources[] = './?view=topic&topic=fire-stations&group=' . $group . '&community=' . $community . '&compact=' . $compact;
+        foreach (['station', 'battalion'] as $group) {
+            foreach (['0', '1'] as $city) {
+                foreach (['0', '1'] as $community) {
+                    foreach (['0', '1'] as $compact) {
+                        $resources[] = './?view=topic&topic=fire-stations&group=' . $group . '&city=' . $city . '&community=' . $community . '&compact=' . $compact;
+                    }
                 }
             }
         }

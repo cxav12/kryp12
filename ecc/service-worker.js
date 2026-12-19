@@ -16,8 +16,10 @@ function cacheKey(input) {
     const params = new URLSearchParams({ view });
     if (topic) params.set('topic', topic);
     if (view === 'topic' && topic === 'fire-stations') {
-      const group = url.searchParams.get('group');
-      params.set('group', ['battalion', 'city'].includes(group) ? group : 'station');
+      const requestedGroup = url.searchParams.get('group');
+      const city = url.searchParams.getAll('city').pop();
+      params.set('group', requestedGroup === 'battalion' ? 'battalion' : 'station');
+      params.set('city', requestedGroup === 'city' || city === '1' ? '1' : '0');
       // The HTML form submits both a hidden zero and a checked one; PHP uses the last value.
       const community = url.searchParams.getAll('community').pop();
       params.set('community', community === '0' ? '0' : '1');

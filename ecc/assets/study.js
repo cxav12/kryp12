@@ -14,6 +14,8 @@
   }
   const stationGroup = document.querySelector('#station-group');
   if (stationGroup) stationGroup.addEventListener('change', () => stationGroup.form.requestSubmit());
+  const stationCity = document.querySelector('#station-city');
+  if (stationCity) stationCity.addEventListener('change', () => stationCity.form.requestSubmit());
   const stationCommunity = document.querySelector('#station-community');
   if (stationCommunity) {
     stationCommunity.addEventListener('change', () => {

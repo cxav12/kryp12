@@ -108,8 +108,14 @@ if ($stationGrouping) usort($referenceSections, fn($a, $b) => strcmp($a['battali
 <?php if ($slug === 'fire-stations'): ?>
 <section class="panel compact-station-panel" data-station-compact-view<?= !$stationCompact ? ' hidden' : '' ?> aria-label="Compact fire station list">
 <ul class="compact-station-list" role="list">
-<?php foreach ($referenceSections as $s): $stationName = explode(' — ', $s['heading'], 2)[0]; ?>
-<li><strong><?= eccEscape($stationName) ?></strong><span><?= eccEscape($s['battalion']) ?></span></li>
+<?php foreach ($referenceSections as $s):
+$stationNumber = explode(' — ', $s['heading'], 2)[0];
+$stationName = '';
+foreach ($s['items'] ?? [] as $item) {
+    if (strcasecmp(trim($item['label']), 'Community') === 0) { $stationName = $item['text']; break; }
+}
+?>
+<li><div class="compact-station-identity"><strong><?= eccEscape($stationNumber) ?></strong><?php if ($stationName !== ''): ?><span>— <?= eccEscape($stationName) ?></span><?php endif; ?></div><span class="compact-station-battalion"><?= eccEscape($s['battalion']) ?></span></li>
 <?php endforeach; ?>
 </ul>
 </section>

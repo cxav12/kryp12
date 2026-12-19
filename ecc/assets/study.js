@@ -14,13 +14,22 @@
   }
   const stationGroup = document.querySelector('#station-group');
   if (stationGroup) stationGroup.addEventListener('change', () => stationGroup.form.requestSubmit());
+  const stationCommunity = document.querySelector('#station-community');
+  if (stationCommunity) {
+    stationCommunity.addEventListener('change', () => {
+      document.querySelectorAll('[data-station-detail]').forEach(item => { item.hidden = stationCommunity.checked; });
+      const url = new URL(window.location.href);
+      url.searchParams.set('community', stationCommunity.checked ? '1' : '0');
+      window.history.replaceState(null, '', url);
+    });
+  }
   const stationCompact = document.querySelector('#station-compact');
   if (stationCompact) {
     stationCompact.addEventListener('change', () => {
-      document.querySelectorAll('[data-station-detail]').forEach(item => { item.hidden = stationCompact.checked; });
+      document.querySelector('[data-station-compact-view]').hidden = !stationCompact.checked;
+      document.querySelector('[data-station-card-view]').hidden = stationCompact.checked;
       const url = new URL(window.location.href);
-      if (stationCompact.checked) url.searchParams.set('compact', '1');
-      else url.searchParams.set('compact', '0');
+      url.searchParams.set('compact', stationCompact.checked ? '1' : '0');
       window.history.replaceState(null, '', url);
     });
   }

@@ -20,8 +20,10 @@ foreach (eccLoadTopics() as $topic) {
     }
     if ($topic['slug'] === 'fire-stations') {
         foreach (['station', 'battalion'] as $group) {
-            foreach (['0', '1'] as $compact) {
-                $resources[] = './?view=topic&topic=fire-stations&group=' . $group . '&compact=' . $compact;
+            foreach (['0', '1'] as $community) {
+                foreach (['0', '1'] as $compact) {
+                    $resources[] = './?view=topic&topic=fire-stations&group=' . $group . '&community=' . $community . '&compact=' . $compact;
+                }
             }
         }
     }

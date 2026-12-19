@@ -14,27 +14,6 @@
   }
   const stationGroup = document.querySelector('#station-group');
   if (stationGroup) stationGroup.addEventListener('change', () => stationGroup.form.requestSubmit());
-  const stationCity = document.querySelector('#station-city');
-  if (stationCity) stationCity.addEventListener('change', () => stationCity.form.requestSubmit());
-  const stationCommunity = document.querySelector('#station-community');
-  if (stationCommunity) {
-    stationCommunity.addEventListener('change', () => {
-      document.querySelectorAll('[data-station-detail]').forEach(item => { item.hidden = stationCommunity.checked; });
-      const url = new URL(window.location.href);
-      url.searchParams.set('community', stationCommunity.checked ? '1' : '0');
-      window.history.replaceState(null, '', url);
-    });
-  }
-  const stationCompact = document.querySelector('#station-compact');
-  if (stationCompact) {
-    stationCompact.addEventListener('change', () => {
-      document.querySelector('[data-station-compact-view]').hidden = !stationCompact.checked;
-      document.querySelector('[data-station-card-view]').hidden = stationCompact.checked;
-      const url = new URL(window.location.href);
-      url.searchParams.set('compact', stationCompact.checked ? '1' : '0');
-      window.history.replaceState(null, '', url);
-    });
-  }
   const scope = document.querySelector('.scope-form:not(.station-group-form) select');
   if (scope) {
     scope.addEventListener('change', () => {

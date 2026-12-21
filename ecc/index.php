@@ -160,7 +160,11 @@ $stationName = eccStationCommunity($s);
 <?php if ($view === 'cards'): ?><button type="button" class="button secondary" id="reset-cards">Restart deck</button><?php endif; ?>
 <button type="button" class="button" id="close-study-options">Done</button></div></details>
 <p id="save-warning" class="notice" hidden>Progress couldn’t be saved on this device.</p>
-<div id="study" data-topic="<?= eccEscape($slug) ?>" data-deck="<?= hash('sha256', serialize(array_column($topic ? [$topic] : $deckTopics, 'flashcards'))) ?>" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
+<?php
+// Existing sessions identify their deck by the hash of its original flashcards.
+$priorDeck = array_diff_key($deckTopics, array_flip(['priority-symptoms', 'random-information']));
+?>
+<div id="study" data-prior-deck="<?= hash('sha256', serialize(array_column($priorDeck, 'flashcards'))) ?>" data-topic="<?= eccEscape($slug) ?>" data-deck="<?= hash('sha256', serialize(array_column($topic ? [$topic] : $deckTopics, 'flashcards'))) ?>" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
 <script id="study-data" type="application/json"><?= json_encode(array_values($topic ? [$topic] : $deckTopics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
 <?php if ($view === 'quiz'): ?><script id="quiz-topic-pool" type="application/json"><?= json_encode(array_values($topics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script><?php endif; ?>
 <?php endif; ?>

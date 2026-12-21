@@ -1,0 +1,228 @@
+{
+  "id": "random-information",
+  "slug": "random-information",
+  "title": "Random Information",
+  "category": "Random Information",
+  "status": "general-reference",
+  "sections": [
+    {
+      "heading": "Missing persons at risk",
+      "text": "8 years or younger and 75 years or older."
+    },
+    {
+      "heading": "Alarm cancellation",
+      "text": "The operator ID of the original call taker."
+    },
+    {
+      "heading": "Domestic violence",
+      "text": "No. Domestic violence incidents cannot be canceled."
+    },
+    {
+      "heading": "Private property parking",
+      "text": "No. We don’t enforce parking complaints on private property."
+    },
+    {
+      "heading": "Smoke inside a structure",
+      "text": "“Can you easily see through the smoke?”"
+    },
+    {
+      "heading": "Open landline with no TTY response",
+      "text": "Use SUSP.\n\nNo answer on callback\n“Open line // no resp TTY // no ans on CB”\n\nIf someone answers, say\n“Montgomery County 911 on a recorded line. We received a call from this number. Is everything ok?”\n\nExample comment after a callback\n“Open line // no resp TTY // On CB, spoke to (name of person), who advised child was playing on phone”"
+    },
+    {
+      "heading": "Oven fire",
+      "text": "Ask if the oven door is closed. If open, treat it as a structure fire. If closed, it’s a contained appliance fire."
+    },
+    {
+      "heading": "Suicide calls",
+      "text": "Stay on the line. If they have a weapon, document it as a priority comment."
+    },
+    {
+      "heading": "High-rise buildings",
+      "text": "More than 5 stories (6 or more)."
+    },
+    {
+      "heading": "Troubled breathing",
+      "text": "Yes. All troubled breathing calls are ALS."
+    },
+    {
+      "heading": "Chest pain",
+      "text": "No. Chest pain is not always ALS."
+    },
+    {
+      "heading": "Pointing a weapon",
+      "text": "Pointing a weapon at someone is assault."
+    },
+    {
+      "heading": "Fraud",
+      "text": "Fraud involves tricking someone into parting with something of value."
+    },
+    {
+      "heading": "Abandoned vehicles",
+      "text": "The Vehicle Recovery Section (Abandoned Auto) handles abandoned vehicles. A bike is a vehicle."
+    },
+    {
+      "heading": "Children home alone",
+      "text": "8 years old."
+    },
+    {
+      "heading": "Disabled vehicle",
+      "text": "DAV means disabled vehicle."
+    },
+    {
+      "heading": "Chevy Chase dispatch",
+      "text": "CV is the jurisdiction. A valid permit number is not required for dispatch in Chevy Chase."
+    },
+    {
+      "heading": "Fallen county tree",
+      "text": "Refer it to the County Roads Division."
+    },
+    {
+      "heading": "Ventilations-first pathway",
+      "text": "Overdose, hanging, drowning and strangulation. Almost all involve some form of inhibited breathing before the arrest."
+    },
+    {
+      "heading": "Minor injuries",
+      "text": "Use Protocol 26 for minor injuries such as a hurt toe."
+    },
+    {
+      "heading": "Hiking trail calls",
+      "text": "Enter the incident location in the Location Description field."
+    },
+    {
+      "heading": "Turkey on fire",
+      "text": "Ask where the turkey is and whether the oven is open or closed."
+    },
+    {
+      "heading": "Compressions",
+      "text": "Keep the count going until the paramedics arrive."
+    },
+    {
+      "heading": "TRU callbacks",
+      "text": "You can say that police or a report taker will call them back."
+    },
+    {
+      "heading": "Takoma Park calls",
+      "text": "We process fire and rescue calls. Transfer police calls to TP."
+    },
+    {
+      "heading": "Montgomery County interim police chief",
+      "text": "Darren Francke is retiring effective December 22, 2026. David McBain is scheduled to succeed him as acting police chief."
+    },
+    {
+      "heading": "Montgomery County fire chief",
+      "text": "Corey A. Smedley."
+    }
+  ],
+  "flashcards": [
+    {
+      "question": "Which age groups are considered at risk when missing?",
+      "answer": "8 years or younger and 75 years or older."
+    },
+    {
+      "question": "What must an alarm company provide to cancel an alarm?",
+      "answer": "The operator ID of the original call taker."
+    },
+    {
+      "question": "Can a domestic violence incident be canceled?",
+      "answer": "No. Domestic violence incidents cannot be canceled."
+    },
+    {
+      "question": "Do we enforce parking complaints on private property?",
+      "answer": "No. We don’t enforce parking complaints on private property."
+    },
+    {
+      "question": "What clarifying question should you ask about smoke inside a structure?",
+      "answer": "“Can you easily see through the smoke?”"
+    },
+    {
+      "question": "How do you handle an open landline with no TTY response, and what do you document on callback?",
+      "answer": "Use SUSP.\n\nNo answer on callback\n“Open line // no resp TTY // no ans on CB”\n\nIf someone answers, say\n“Montgomery County 911 on a recorded line. We received a call from this number. Is everything ok?”\n\nExample comment after a callback\n“Open line // no resp TTY // On CB, spoke to (name of person), who advised child was playing on phone”"
+    },
+    {
+      "question": "How does the oven door affect fire classification?",
+      "answer": "Ask if the oven door is closed. If open, treat it as a structure fire. If closed, it’s a contained appliance fire."
+    },
+    {
+      "question": "What should you do on a suicide call, and how should you document a weapon?",
+      "answer": "Stay on the line. If they have a weapon, document it as a priority comment."
+    },
+    {
+      "question": "How many stories make a building a high-rise?",
+      "answer": "More than 5 stories (6 or more)."
+    },
+    {
+      "question": "Is troubled breathing always ALS?",
+      "answer": "Yes. All troubled breathing calls are ALS."
+    },
+    {
+      "question": "Is chest pain always ALS?",
+      "answer": "No. Chest pain is not always ALS."
+    },
+    {
+      "question": "How is pointing a weapon at someone classified?",
+      "answer": "Pointing a weapon at someone is assault."
+    },
+    {
+      "question": "What offense involves tricking someone into parting with something of value?",
+      "answer": "Fraud involves tricking someone into parting with something of value."
+    },
+    {
+      "question": "Which unit handles abandoned vehicles, and does a bike count?",
+      "answer": "The Vehicle Recovery Section (Abandoned Auto) handles abandoned vehicles. A bike is a vehicle."
+    },
+    {
+      "question": "What is the minimum age to be left alone in a residence?",
+      "answer": "8 years old."
+    },
+    {
+      "question": "What does DAV mean?",
+      "answer": "DAV means disabled vehicle."
+    },
+    {
+      "question": "What is the jurisdiction code for Chevy Chase, and is a valid permit number required for dispatch?",
+      "answer": "CV is the jurisdiction. A valid permit number is not required for dispatch in Chevy Chase."
+    },
+    {
+      "question": "Where do you refer a county tree that has fallen on private property without obstructing traffic?",
+      "answer": "Refer it to the County Roads Division."
+    },
+    {
+      "question": "Which incidents are listed for the ventilations-first pathway, and why?",
+      "answer": "Overdose, hanging, drowning and strangulation. Almost all involve some form of inhibited breathing before the arrest."
+    },
+    {
+      "question": "Which protocol applies to a minor injury such as a hurt toe?",
+      "answer": "Use Protocol 26 for minor injuries such as a hurt toe."
+    },
+    {
+      "question": "Where do you enter the incident location for a hiking trail call?",
+      "answer": "Enter the incident location in the Location Description field."
+    },
+    {
+      "question": "What should you ask first when a turkey is on fire?",
+      "answer": "Ask where the turkey is and whether the oven is open or closed."
+    },
+    {
+      "question": "How long should you keep counting compressions?",
+      "answer": "Keep the count going until the paramedics arrive."
+    },
+    {
+      "question": "What can you tell a caller about a TRU callback?",
+      "answer": "You can say that police or a report taker will call them back."
+    },
+    {
+      "question": "How do you handle Takoma Park fire and rescue calls versus police calls?",
+      "answer": "We process fire and rescue calls. Transfer police calls to TP."
+    },
+    {
+      "question": "Who is Montgomery County’s acting police chief during the December 2026 transition?",
+      "answer": "Darren Francke is retiring effective December 22, 2026. David McBain is scheduled to succeed him as acting police chief."
+    },
+    {
+      "question": "Who is Montgomery County’s fire chief?",
+      "answer": "Corey A. Smedley."
+    }
+  ],
+  "quiz": []
+}

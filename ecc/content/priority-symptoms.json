@@ -1,0 +1,20 @@
+{
+  "id": "priority-symptoms",
+  "slug": "priority-symptoms",
+  "title": "Priority Symptoms",
+  "category": "Medical",
+  "status": "general-reference",
+  "sections": [
+    {
+      "heading": "Four Priority Symptoms",
+      "text": "1. Abnormal breathing\n2. Chest pain or discomfort\n3. Decreased level of consciousness\n4. Serious hemorrhage"
+    }
+  ],
+  "flashcards": [
+    {
+      "question": "What are the four priority symptoms?",
+      "answer": "1. Abnormal breathing\n2. Chest pain or discomfort\n3. Decreased level of consciousness\n4. Serious hemorrhage"
+    }
+  ],
+  "quiz": []
+}

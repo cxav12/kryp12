@@ -190,8 +190,20 @@
   function restoreSession(cards) {
     try {
       const saved = JSON.parse(localStorage.getItem(sessionKey(slug)));
-      if (!saved || saved.deck !== root.dataset.deck || saved.selection !== selection() ||
-          !Number.isInteger(saved.position) || !saved.cards[saved.position]) return false;
+      if (!saved || !Number.isInteger(saved.position) || !saved.cards[saved.position]) return false;
+      if (picker && saved.deck === root.dataset.priorDeck && saved.deck !== root.dataset.deck) {
+        // Source indices refer to the filtered deck before the two new topics were inserted.
+        const previous = topics.filter(t => !['priority-symptoms', 'random-information'].includes(t.slug));
+        if (previous.map(t => t.slug).join(',') !== saved.selection) return false;
+        const original = [], added = [];
+        let index = 0;
+        for (const topic of topics) {
+          const indices = previous.includes(topic) ? original : added;
+          for (const card of topic.flashcards) indices.push(index++);
+        }
+        saved.cards = saved.cards.map(([source, ...flags]) => [original[source], ...flags]);
+        saved.cards.push(...added.map(source => [source, false, false, false]));
+      } else if (saved.deck !== root.dataset.deck || saved.selection !== selection()) return false;
       const restored = saved.cards.map(([source, reviewQueued, isReview, extraPractice]) => {
         if (!Number.isInteger(source) || !cards[source]) throw new Error('Invalid saved card');
         return { ...cards[source], reviewQueued, isReview, extraPractice };

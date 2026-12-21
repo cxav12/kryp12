@@ -1,0 +1,98 @@
+{
+  "id": "specialty-fire-stations",
+  "slug": "specialty-fire-stations",
+  "title": "Specialty Fire Stations",
+  "category": "Fire Stations",
+  "status": "general-reference",
+  "subsetOf": "fire-stations",
+  "sections": [
+    {
+      "heading": "Hazardous Materials",
+      "items": [
+        {
+          "label": "Station 707",
+          "text": "Chevy Chase"
+        },
+        {
+          "label": "Station 728",
+          "text": "Gaithersburg"
+        }
+      ]
+    },
+    {
+      "heading": "Swift Water Rescue",
+      "items": [
+        {
+          "label": "Station 710",
+          "text": "Cabin John"
+        },
+        {
+          "label": "Station 714",
+          "text": "Upper Montgomery"
+        },
+        {
+          "label": "Station 730",
+          "text": "Cabin John"
+        }
+      ]
+    },
+    {
+      "heading": "Technical Rescue",
+      "items": [
+        {
+          "label": "Station 729",
+          "text": "Germantown"
+        },
+        {
+          "label": "Station 731",
+          "text": "Rockville"
+        }
+      ]
+    },
+    {
+      "heading": "Training Academy",
+      "items": [
+        {
+          "label": "Station 727",
+          "text": "PSTA"
+        }
+      ]
+    },
+    {
+      "heading": "Rescue Squad",
+      "items": [
+        {
+          "label": "Station 741",
+          "text": "Bethesda Chevy Chase Rescue Squad"
+        },
+        {
+          "label": "Station 742",
+          "text": "Wheaton Rescue Squad"
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "question": "Which stations should you associate with Hazardous Materials?",
+      "answer": "707, 728"
+    },
+    {
+      "question": "Which stations should you associate with Swift Water Rescue?",
+      "answer": "710, 714, 730"
+    },
+    {
+      "question": "Which stations should you associate with Technical Rescue?",
+      "answer": "729, 731"
+    },
+    {
+      "question": "Which station should you associate with Training Academy?",
+      "answer": "727"
+    },
+    {
+      "question": "Which stations should you associate with Rescue Squad?",
+      "answer": "741, 742"
+    }
+  ],
+  "quiz": []
+}

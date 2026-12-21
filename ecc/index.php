@@ -111,17 +111,18 @@ if ($slug === 'fire-stations') {
 <noscript>Enable JavaScript to play the alphabet.</noscript>
 <?php endif; ?>
 </div>
-<?php if (in_array($slug, ['fire-stations', 'battalion-2'], true)): ?>
+<?php $expandStations = in_array($slug, ['battalion-2', 'battalion-chief-locations'], true); ?>
+<?php if ($slug === 'fire-stations' || $expandStations): ?>
 <section class="panel compact-station-panel" aria-label="Fire station list">
 <ul class="compact-station-list" role="list">
 <?php foreach ($referenceSections as $s):
-$stationNumber = explode(' — ', $s['heading'], 2)[0];
+$stationNumber = $slug === 'battalion-chief-locations' ? $s['heading'] : explode(' — ', $s['heading'], 2)[0];
 $stationName = eccStationCommunity($s);
 ?>
 <li>
-<?php if ($slug === 'battalion-2'): ?><details class="station-details"><summary><?php endif; ?>
+<?php if ($expandStations): ?><details class="station-details"><summary><?php endif; ?>
 <span class="compact-station-identity"><strong><?= eccEscape($stationNumber) ?></strong><?php if ($stationName !== ''): ?><span>— <?= eccEscape($stationName) ?></span><?php endif; ?></span>
-<?php if ($slug === 'battalion-2'): ?>
+<?php if ($expandStations): ?>
 </summary>
 <dl class="reference-grid">
 <?php foreach ($s['items'] as $item): if ($item['label'] === 'Community') continue; ?>

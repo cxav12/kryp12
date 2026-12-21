@@ -19,23 +19,23 @@
     },
     {
       "heading": "Private property parking",
-      "text": "No. We don’t enforce parking complaints on private property."
+      "text": "MCPD handles fire lanes, blocked driveways, hydrants, accessible parking violations and no-parking zones. Private rules such as an apartment’s reserved parking spaces are excluded."
     },
     {
       "heading": "Smoke inside a structure",
-      "text": "“Can you easily see through the smoke?”"
+      "text": "“Can you easily see through the smoke?” The class used Echo for a no answer."
     },
     {
       "heading": "Open landline with no TTY response",
-      "text": "Use SUSP.\n\nNo answer on callback\n“Open line // no resp TTY // no ans on CB”\n\nIf someone answers, say\n“Montgomery County 911 on a recorded line. We received a call from this number. Is everything ok?”\n\nExample comment after a callback\n“Open line // no resp TTY // On CB, spoke to (name of person), who advised child was playing on phone”"
+      "text": "Use SUSP.\n\nNo answer on callback\n“Open line // no resp TTY // no ans on CB”\n\nIf someone answers, say\n“Montgomery County 911 on a recorded line. We received a call from this number. Is everything ok?”\n\nExample comment after a callback\n“Open line // no resp TTY // On CB, spoke to (name of person), who advised child was playing on phone”\nChallenge all silent lines with TTY. If nothing indicates an emergency, end the open call and call back. For an open line with ANI/ALI and an address, use SUSP.\n“This is Montgomery County 911, operator [ID], on a recorded line. We received a 911 call from this number, is everything okay there?”\nTry to get a name and description. Document the explanation and advise that police may come out to verify that everything is okay."
     },
     {
       "heading": "Oven fire",
-      "text": "Ask if the oven door is closed. If open, treat it as a structure fire. If closed, it’s a contained appliance fire."
+      "text": "Ask if the oven door is closed. If open, treat it as a structure fire. If closed, it’s a contained appliance fire.\nThe open-door example used Echo."
     },
     {
       "heading": "Suicide calls",
-      "text": "Stay on the line. If they have a weapon, document it as a priority comment."
+      "text": "Stay on the line. If they have a weapon, document it as a priority comment.\nAsk for separation from the weapon. Include any refusal in the priority comment, continue protocol and try again during post-dispatch instructions."
     },
     {
       "heading": "High-rise buildings",
@@ -43,11 +43,11 @@
     },
     {
       "heading": "Troubled breathing",
-      "text": "Yes. All troubled breathing calls are ALS."
+      "text": "All Protocol 6 calls result in ALS in the class review."
     },
     {
       "heading": "Chest pain",
-      "text": "No. Chest pain is not always ALS."
+      "text": "Protocol 10 can result in BLS. Chest pain is not always ALS."
     },
     {
       "heading": "Pointing a weapon",
@@ -59,19 +59,19 @@
     },
     {
       "heading": "Abandoned vehicles",
-      "text": "The Vehicle Recovery Section (Abandoned Auto) handles abandoned vehicles. A bike is a vehicle."
+      "text": "The Vehicle Recovery Section (Abandoned Auto) handles abandoned vehicles. A bike is a vehicle.\nAn abandoned bicycle in a front yard goes to VRS without protocol."
     },
     {
       "heading": "Children home alone",
-      "text": "8 years old."
+      "text": "Minimum age to be left alone — 8. Minimum babysitter age — 13."
     },
     {
       "heading": "Disabled vehicle",
-      "text": "DAV means disabled vehicle."
+      "text": "DAV means disabled vehicle.\nUse EPD 132 for a disabled vehicle or aggressive driver."
     },
     {
       "heading": "Chevy Chase dispatch",
-      "text": "CV is the jurisdiction. A valid permit number is not required for dispatch in Chevy Chase."
+      "text": "Only Chevy Chase Village with CV in the jurisdiction field qualifies for this exception. Send alarms even if the permit is invalid or missing."
     },
     {
       "heading": "Fallen county tree",
@@ -79,7 +79,7 @@
     },
     {
       "heading": "Ventilations-first pathway",
-      "text": "Overdose, hanging, drowning and strangulation. Almost all involve some form of inhibited breathing before the arrest."
+      "text": "Overdose, hanging, drowning, strangulation and suffocation. These can involve impaired breathing before arrest."
     },
     {
       "heading": "Minor injuries",
@@ -99,7 +99,7 @@
     },
     {
       "heading": "TRU callbacks",
-      "text": "You can say that police or a report taker will call them back."
+      "text": "“We process this type of incident through telephone reporting. A report taker will call you back as soon as possible.”"
     },
     {
       "heading": "Takoma Park calls",
@@ -112,6 +112,174 @@
     {
       "heading": "Montgomery County fire chief",
       "text": "Corey A. Smedley."
+    },
+    {
+      "heading": "Police alarm permits",
+      "text": "Enter the eight-digit site permit in the location field. The company license has five digits. Unregistered, invalid or flagged permits — ALARMF. Dispatch panic, duress and hold-up alarms even without a valid license or permit. The Chevy Chase Village exception also applies."
+    },
+    {
+      "heading": "Disconnect versus open line",
+      "text": "DISCO — caller ends the call. SUSP — call taker ends a silent open line after the TTY challenge in the landline example. Document the initial event and callback outcome."
+    },
+    {
+      "heading": "Disconnect comments",
+      "text": "“LINE DISCO // NO ANS ON CB”\n“LINE DISCO // SPOKE TO [NAME]. CALLER ADVISED [REASON].”"
+    },
+    {
+      "heading": "Callbacks and voicemail",
+      "text": "The default is one callback. Never leave voicemail. For a silent cellular call, challenge with TTY and call back. In the routine cellular example, no answer ends the attempt. Concerning sounds may warrant another attempt or a response to an approximate location."
+    },
+    {
+      "heading": "Recorded line",
+      "text": "Disclose that the line is recorded on every outgoing ECC call."
+    },
+    {
+      "heading": "Anonymous callers",
+      "text": "Say “I will record your name as anonymous.” Enter “CALLER ANON” in comments."
+    },
+    {
+      "heading": "Reluctant callers",
+      "text": "If the caller gives their identity but does not want others to know they called, record the name and number and enter “CALLER RELUC” as a priority comment."
+    },
+    {
+      "heading": "Earlier suspicious activity",
+      "text": "For an earlier event with no descriptions and a caller who does not want to be seen, use SUSPO and File Only. Tell the caller to call back if it happens again."
+    },
+    {
+      "heading": "Earlier hit-and-run",
+      "text": "Check where and when, injuries, drivability, suspect information and video or dashcam footage. The PDCHRO example used File Only without EPD. Document “No suspect info, no injuries, vehicle drivable, no dispatch” when accurate. Give the incident number, last name and operator ID. Confirm the EPD 131 decision with the instructor because the two notes conflict on the no-footage case."
+    },
+    {
+      "heading": "Tow log and repossessions",
+      "text": "For a reported stolen vehicle, establish what happened and check the tow log using IR (Incident Recall). For repossession, provide only the financial institution’s phone number. For other tows, towing company information may be provided."
+    },
+    {
+      "heading": "TRU eligibility",
+      "text": "Theft, vandalism, fraud and harassment. The notes list 15 minutes or more since the incident, no suspect information, no weapons and no hate crime. Under $10,000, with a vehicle exception."
+    },
+    {
+      "heading": "Report numbers",
+      "text": "Collect location, phone number and name. Ask about comments, disposition and incident type. F12, then RP.#P/xxx. Verify the record is closed. Read back the report number, sector, beat and creation time."
+    },
+    {
+      "heading": "Police contacts",
+      "text": "Refer requests to contact the Chief of Police to 311. Honor requests to speak with the duty commander."
+    },
+    {
+      "heading": "Police districts",
+      "text": "2D — Bethesda\n3D — Silver Spring"
+    },
+    {
+      "heading": "Police helicopter inquiries",
+      "text": "Confirm general police activity only. During a search, a brief description may be shared. Advise residents to lock doors and call 911 if they see a match. Do not disclose why the person is wanted."
+    },
+    {
+      "heading": "Police incidents without protocol",
+      "text": "STATION, ANIMAL, SKY 911, TRANSPT and SIGNAL 3."
+    },
+    {
+      "heading": "Missing person across jurisdictions",
+      "text": "If a caller in Montgomery County reports a county resident missing from another jurisdiction, send someone to speak with the caller."
+    },
+    {
+      "heading": "Child abductions and found children",
+      "text": "Parental abduction — EPD 101. The AMBER Plan concerns serious child abductions. A five-year-old wandering alone — EPD 123."
+    },
+    {
+      "heading": "Police scenario review",
+      "text": "Gun visible on a waistband — EPD 135.\nUnattended backpack — EPD 108.\nIndecent exposure on a highway — EPD 120.\nTheft with force — EPD 126.\nRefusal to leave after being asked — EPD 133."
+    },
+    {
+      "heading": "Robbery with medical assistance",
+      "text": "Begin with EPD 126. If a separate medical incident is needed and has not been created, clone the incident, use POLHOLD on the clone and open the appropriate medical protocol."
+    },
+    {
+      "heading": "Evidence preservation",
+      "text": "The review gives a five-day window for evidence-preservation instructions following a reported rape."
+    },
+    {
+      "heading": "Standby for belongings",
+      "text": "MCPD examples include medications, a change of clothes and hygiene items. With a protective order in place, the Sheriff’s Office has primary responsibility for the standby."
+    },
+    {
+      "heading": "Correctional facilities and transport",
+      "text": "MCCF — Montgomery County Correctional Facility, near Clarksburg Premium Outlets.\nMCDC — Montgomery County Detention Center, Seven Locks Road between Rockville and Potomac.\nThe Sheriff’s Office handles routine jail transports."
+    },
+    {
+      "heading": "Illegal hunting",
+      "text": "Local EPD 105 use — illegal hunting. Hunting on private land requires written permission from the landowner."
+    },
+    {
+      "heading": "Wildlife in and around a home",
+      "text": "Snake outside — refer to pest control. For a basement, ask whether it is finished. The unfinished-basement example also went to pest control. Confirm living-room snakes against the current Animal Matrix. The December 8 notes list ANIMALM while a later review mentioned Animal R for wildlife in living spaces. Bat in kitchen — ANIMALR."
+    },
+    {
+      "heading": "Injured deer",
+      "text": "Send reports of injured deer on the roadway for dispatch regardless of position. Whether the deer creates a traffic hazard affects classification."
+    },
+    {
+      "heading": "Beltway direction",
+      "text": "On Montgomery County’s I-495 segment, the outer loop heads toward Virginia. The inner loop heads toward Prince George’s County, including travel from Virginia toward Baltimore."
+    },
+    {
+      "heading": "I-270 traffic hazard",
+      "text": "Transfer a mattress creating a hazard on I-270 to Maryland State Police."
+    },
+    {
+      "heading": "Trail location searches",
+      "text": "CCT — Capital Crescent Trail.\nGBT — Georgetown Branch Trail.\nBilly Goat Trail A, B and C each begin and end on the towpath between Carderock and Great Falls."
+    },
+    {
+      "heading": "Potomac River callers",
+      "text": "Ask “Where did you park?” For boaters, ask “Where did you put in?” On the Maryland towpath, a walker with the river on the left is traveling upstream toward Frederick."
+    },
+    {
+      "heading": "Water rescue",
+      "text": "Potomac River — swift water. Lake Whetstone — inland water. Person in the Potomac — EFD 72, Water / Ice / Mud Rescue."
+    },
+    {
+      "heading": "Metro locations",
+      "text": "METRO STA lists stations. METRO BET lists track segments between stations. For a medical emergency on a moving train, identify the next station and use the protocol for the patient’s complaint."
+    },
+    {
+      "heading": "Rail incidents",
+      "text": "The Purple Line is light rail and separate from Metro. Train crash with fire — EFD 70, Train / Rail Collision / Derailment."
+    },
+    {
+      "heading": "Hazardous materials",
+      "text": "EFD 61 examples include chlorine spills, chlorine gas and an occupied car with a chemical warning sign on the window."
+    },
+    {
+      "heading": "High life hazard",
+      "text": "A location where multiple lives are at risk because evacuation is difficult or occupants have limited mobility. Examples include schools and hospitals."
+    },
+    {
+      "heading": "UNEMER",
+      "text": "Fire/Rescue is clearly needed but the reason remains unclear, including a language barrier or an unexplained request for an ambulance or fire department."
+    },
+    {
+      "heading": "Medical alarm with a known fall",
+      "text": "If the alarm company spoke with the patient and confirmed a fall, use EMD 17."
+    },
+    {
+      "heading": "Protocol 37 locations",
+      "text": "Look for P37 in the location record. Examples include some Kaiser and urgent care locations. The outside-the-building example did not qualify because the patient was not under a medical professional’s care."
+    },
+    {
+      "heading": "Medical scenario review",
+      "text": "Sickle cell crisis — EMD 26.\nSuicidal caller who has cut themselves — EMD 25.\nThe class discussed a possible exception to the food and drink instruction under EMD 13 only when the patient is alert."
+    },
+    {
+      "heading": "ONEDOWN",
+      "text": "A third-party caller cannot determine whether the patient is conscious or breathing."
+    },
+    {
+      "heading": "Expected death and medical uncertainty",
+      "text": "The review mentions DNR status or hospice care as context for expected death. If there is any possibility of helping the patient, the class cautioned against selecting EPD 112, Deceased Person."
+    },
+    {
+      "heading": "Calling in sick",
+      "text": "Call the bridge at least 60 minutes before shift start."
     }
   ],
   "flashcards": [

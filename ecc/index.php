@@ -111,30 +111,23 @@ if ($slug === 'fire-stations') {
 <noscript>Enable JavaScript to play the alphabet.</noscript>
 <?php endif; ?>
 </div>
-<?php $expandStations = in_array($slug, ['battalion-2', 'battalion-chief-locations'], true); ?>
-<?php if ($slug === 'fire-stations' || $expandStations): ?>
-<section class="panel compact-station-panel" aria-label="Fire station list">
-<ul class="compact-station-list" role="list">
-<?php foreach ($referenceSections as $s):
-$stationNumber = $slug === 'battalion-chief-locations' ? $s['heading'] : explode(' — ', $s['heading'], 2)[0];
-$stationName = eccStationCommunity($s);
+<?php if (in_array($slug, ['fire-stations', 'battalion-2', 'battalion-chief-locations', 'specialty-fire-stations'], true)):
+$isSpecialty = $slug === 'specialty-fire-stations';
+$stationGroups = $isSpecialty ? $referenceSections : [['heading' => '', 'items' => $referenceSections]];
 ?>
-<li>
-<?php if ($expandStations): ?><details class="station-details"><summary><?php endif; ?>
-<span class="compact-station-identity"><strong><?= eccEscape($stationNumber) ?></strong><?php if ($stationName !== ''): ?><span>— <?= eccEscape($stationName) ?></span><?php endif; ?></span>
-<?php if ($expandStations): ?>
-</summary>
-<dl class="reference-grid">
-<?php foreach ($s['items'] as $item): if ($item['label'] === 'Community') continue; ?>
-<div><dt><?= eccEscape($item['label']) ?></dt><dd><?= eccEscape($item['text']) ?></dd></div>
-<?php endforeach; ?>
-</dl></details>
-<?php else: ?>
-<span class="compact-station-battalion"><?= eccEscape($s['battalion']) ?></span>
-<?php endif; ?>
-</li>
+<section class="panel compact-station-panel" aria-label="Fire station list">
+<?php foreach ($stationGroups as $group): ?>
+<?php if ($isSpecialty): ?><h2 class="station-specialty"><?= eccEscape($group['heading']) ?></h2><?php endif; ?>
+<ul class="compact-station-list" role="list">
+<?php foreach ($group['items'] as $s):
+$stationNumber = $isSpecialty ? $s['label'] : ($slug === 'battalion-chief-locations' ? $s['heading'] : explode(' — ', $s['heading'], 2)[0]);
+$stationName = $isSpecialty ? $s['text'] : eccStationCommunity($s);
+?>
+<li><span class="compact-station-identity"><?= eccEscape($stationNumber) ?><?php if ($stationName !== ''): ?> — <?= eccEscape($stationName) ?><?php endif; ?></span>
+<?php if ($slug === 'fire-stations'): ?><span class="compact-station-battalion"><?= eccEscape($s['battalion']) ?></span><?php endif; ?></li>
 <?php endforeach; ?>
 </ul>
+<?php endforeach; ?>
 </section>
 <?php else: ?>
 <div class="topic-layout"><article>

@@ -135,6 +135,20 @@ $stationName = eccStationCommunity($s);
 <?php endif; ?>
 <?php else: ?>
 <form class="scope-form" action="./" method="get"><input type="hidden" name="view" value="<?= eccEscape($view) ?>"><label for="scope">Study topic</label><div class="search-row"><select id="scope" name="topic"><option value="">All topics</option><?php foreach ($topics as $t): ?><option value="<?= eccEscape($t['slug']) ?>" <?= $slug === $t['slug'] ? 'selected' : '' ?>><?= eccEscape($t['title']) ?></option><?php endforeach; ?></select><button type="submit">Load</button></div></form>
+<?php if ($view === 'cards' && !$topic): ?>
+<details class="study-options" id="card-topics">
+<summary><strong>Choose topics</strong><span id="deck-count"></span></summary>
+<form class="study-options-body">
+<div class="topic-buttons"><button type="button" class="button secondary" id="include-all">Select all</button><button type="button" class="button secondary" id="include-none">Clear all</button></div>
+<div class="deck-list">
+<?php foreach ($topics as $t): if (!$t['flashcards']) continue; ?>
+<label><input type="checkbox" value="<?= eccEscape($t['slug']) ?>" checked> <?= eccEscape($t['title']) ?></label>
+<?php endforeach; ?>
+</div>
+<button class="button" type="submit">Apply topics</button>
+</form>
+</details>
+<?php endif; ?>
 <details class="study-options"><summary><strong>Study options</strong><span id="study-options-summary">Random<?= $view === 'quiz' ? ' · Multiple choice' : '' ?></span></summary><div class="study-options-body">
 <?php if ($view === 'cards'): ?><fieldset class="quiz-format"><legend>Card order</legend><label><input type="radio" name="card-order" value="ordered"> In order</label><label><input type="radio" name="card-order" value="random" checked> Random</label></fieldset><?php endif; ?>
 <?php if ($view === 'quiz'): ?><fieldset class="quiz-format"><legend>Question order</legend><label><input type="radio" name="quiz-order" value="ordered"> In order</label><label><input type="radio" name="quiz-order" value="random" checked> Random</label></fieldset><?php endif; ?>

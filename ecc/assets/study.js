@@ -22,7 +22,59 @@
     scope.form.classList.add('mobile-auto-load');
   }
   const root = document.querySelector('#study'); if (!root) return;
-  const topics = JSON.parse(document.querySelector('#study-data').textContent);
+  const availableTopics = JSON.parse(document.querySelector('#study-data').textContent);
+  let topics = availableTopics;
+  const picker = document.querySelector('#card-topics');
+  if (picker) {
+    const key = 'ecc-excluded-card-topics';
+    const boxes = [...picker.querySelectorAll('input')];
+    const apply = picker.querySelector('[type="submit"]');
+    const summary = picker.querySelector('summary');
+    const count = picker.querySelector('#deck-count');
+    const withCards = availableTopics.filter(topic => topic.flashcards.length);
+    let excluded = new Set();
+    try { excluded = new Set(JSON.parse(localStorage.getItem(key))); } catch {}
+    topics = withCards.filter(topic => !excluded.has(topic.slug));
+    if (!topics.length) topics = withCards;
+
+    function refresh() {
+      const selected = new Set(boxes.filter(box => box.checked).map(box => box.value));
+      const deck = withCards.filter(topic => selected.has(topic.slug));
+      const total = deck.reduce((sum, topic) => sum + topic.flashcards.length, 0);
+      count.textContent = `${deck.length} of ${boxes.length} · ${total} cards`;
+      apply.disabled = !total;
+      apply.textContent = total ? 'Apply topics' : 'Select at least one topic';
+      return deck;
+    }
+    function restore() {
+      boxes.forEach(box => { box.checked = topics.some(topic => topic.slug === box.value); });
+      refresh();
+    }
+    restore();
+    picker.addEventListener('toggle', () => { if (!picker.open) restore(); });
+    picker.addEventListener('change', refresh);
+    for (const id of ['include-all', 'include-none']) {
+      picker.querySelector('#' + id).addEventListener('click', () => {
+        boxes.forEach(box => { box.checked = id === 'include-all'; });
+        refresh();
+      });
+    }
+    picker.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      const deck = refresh();
+      if (!deck.length) return;
+      if (deck.length !== topics.length || deck.some((topic, i) => topic !== topics[i])) {
+        topics = deck;
+        position = 0;
+        revealed = false;
+        applyCardOrder();
+        render();
+      }
+      try { localStorage.setItem(key, JSON.stringify(boxes.filter(box => !box.checked).map(box => box.value))); } catch {}
+      picker.open = false;
+      summary.focus();
+    });
+  }
   const mode = root.dataset.mode;
   const entries = topics.flatMap(topic => (topic[mode === 'cards' ? 'flashcards' : 'quiz'] || []).map(item => ({ ...item, topicTitle: topic.title, status: topic.status })));
   const poolData = document.querySelector('#quiz-topic-pool');
@@ -127,8 +179,8 @@
       render();
     });
   });
-  const studyOptions = document.querySelector('.study-options');
   const optionsSummary = document.querySelector('#study-options-summary');
+  const studyOptions = optionsSummary?.closest('.study-options');
   function updateOptionsSummary() {
     const order = mode === 'cards' ? cardOrder : quizOrder;
     const shuffleField = document.querySelector('#shuffle-scope-field');
@@ -196,7 +248,7 @@
       root.append(el('span', 'SESSION COMPLETE', 'eyebrow'), heading('Practice complete'), el('p', `${score} of ${entries.length} correct on the first try`, 'score'), el('p', 'Review the reference and try again whenever you’re ready.'), button('Try again', () => { position = 0; score = 0; submitted = false; attempted = false; selected = null; finished = false; randomizeQuizChoices(); render(true); }));
     } else {
       const item = entries[position];
-      root.append(el('p', `${mode === 'cards' ? 'Card' : 'Question'} ${position + 1} of ${entries.length} · ${item.topicTitle}`, 'progress-label'));
+      root.append(el('p', `${mode === 'cards' ? 'Card' : 'Question'} ${position + 1} of ${entries.length} · ${item.topicTitle}${item.isReview ? ' · Review' : ''}`, 'progress-label'));
       const progress = document.createElement('progress'); progress.max = entries.length; progress.value = position + 1; progress.setAttribute('aria-label', 'Session progress'); root.append(progress);
       root.append(heading(item.question));
       if (mode === 'cards') {
@@ -212,6 +264,17 @@
         reveal.setAttribute('aria-controls', answer.id);
         reveal.setAttribute('aria-expanded', String(revealed));
         root.append(reveal);
+        if (revealed) {
+          const review = button(item.reviewQueued ? 'Already scheduled' : 'Review later', () => {
+            // Leave up to five intervening cards, even near the end of the deck.
+            entries.splice(position + 6, 0, { ...item, isReview: true });
+            item.reviewQueued = true;
+            moveCard(1);
+          }, true);
+          review.classList.add('card-reveal', 'card-review');
+          review.disabled = !!item.reviewQueued;
+          root.append(review);
+        }
         root.append(el('p', 'Swipe left for next · Swipe right for previous', 'card-swipe-hint'));
         const controls = el('div', undefined, 'study-controls card-desktop-controls');
         const previous = button('← Previous', () => moveCard(-1), true);

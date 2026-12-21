@@ -48,6 +48,22 @@ function eccLoadTopics(?string $directory = null): array {
             $topics[$t['slug']] = $t; $ids[$t['id']] = true;
         } catch (Throwable $error) { error_log('ECC: skipped ' . basename($file) . ': ' . $error->getMessage()); }
     }
+    // Keep the battalion reference and its dedicated deck tied to Fire Stations.
+    if (isset($topics['fire-stations']) && !isset($topics['battalion-2'])) {
+        $stations = $topics['fire-stations'];
+        $sections = array_values(array_filter($stations['sections'],
+            fn($section) => ($section['battalion'] ?? '') === '2nd Battalion'));
+        $cards = array_values(array_filter($stations['flashcards'],
+            fn($card) => substr($card['answer'], -strlen(' · 2nd Battalion')) === ' · 2nd Battalion'));
+        if ($sections) {
+            $topics['battalion-2'] = [
+                'id' => 'battalion-2', 'slug' => 'battalion-2', 'title' => 'Battalion 2',
+                'category' => $stations['category'], 'status' => $stations['status'],
+                'sections' => $sections, 'flashcards' => $cards, 'quiz' => [],
+                'subsetOf' => 'fire-stations',
+            ];
+        }
+    }
     uasort($topics, function ($a, $b) { return strcasecmp($a['title'], $b['title']); });
     return $topics;
 }

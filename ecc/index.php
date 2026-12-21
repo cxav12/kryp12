@@ -2,6 +2,8 @@
 header('X-Robots-Tag: noindex, nofollow, noarchive', true);
 require __DIR__ . '/app/content.php';
 $topics = eccLoadTopics();
+// Subset cards are already included in the combined deck under their parent.
+$deckTopics = array_filter($topics, fn($t) => !isset($t['subsetOf']));
 // Content hashes refresh the entire offline snapshot after any deployed app change.
 $offlineFiles = array_merge([__FILE__, __DIR__.'/manifest.json', __DIR__.'/service-worker.js', __DIR__.'/offline-resources.php'], glob(__DIR__.'/assets/*'), glob(__DIR__.'/content/*.json'), glob(__DIR__.'/app/*.php'));
 $offlineVersion = hash('sha256', implode('', array_map('hash_file', array_fill(0, count($offlineFiles), 'sha256'), $offlineFiles)));
@@ -142,7 +144,7 @@ $stationName = eccStationCommunity($s);
 <form class="study-options-body">
 <div class="topic-buttons"><button type="button" class="button secondary" id="include-all">Select all</button><button type="button" class="button secondary" id="include-none">Clear all</button></div>
 <div class="deck-list">
-<?php foreach ($topics as $t): if (!$t['flashcards']) continue; ?>
+<?php foreach ($deckTopics as $t): if (!$t['flashcards']) continue; ?>
 <label><input type="checkbox" value="<?= eccEscape($t['slug']) ?>" checked> <?= eccEscape($t['title']) ?></label>
 <?php endforeach; ?>
 </div>
@@ -158,8 +160,8 @@ $stationName = eccStationCommunity($s);
 <?php if ($view === 'cards'): ?><button type="button" class="button secondary" id="reset-cards">Restart deck</button><?php endif; ?>
 <button type="button" class="button" id="close-study-options">Done</button></div></details>
 <p id="save-warning" class="notice" hidden>Progress couldn’t be saved on this device.</p>
-<div id="study" data-topic="<?= eccEscape($slug) ?>" data-deck="<?= hash('sha256', serialize(array_column($topic ? [$topic] : $topics, 'flashcards'))) ?>" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
-<script id="study-data" type="application/json"><?= json_encode(array_values($topic ? [$topic] : $topics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
+<div id="study" data-topic="<?= eccEscape($slug) ?>" data-deck="<?= hash('sha256', serialize(array_column($topic ? [$topic] : $deckTopics, 'flashcards'))) ?>" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
+<script id="study-data" type="application/json"><?= json_encode(array_values($topic ? [$topic] : $deckTopics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
 <?php if ($view === 'quiz'): ?><script id="quiz-topic-pool" type="application/json"><?= json_encode(array_values($topics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script><?php endif; ?>
 <?php endif; ?>
 

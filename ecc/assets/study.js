@@ -196,6 +196,44 @@
       studyOptions.querySelector('summary').focus();
     });
   }
+  function scheduleReview(item) {
+    const reviewIndex = position + 16; // Fifteen other questions before the retry.
+    // A short deck may already contain extra copies of this practice question.
+    const upcoming = entries.slice(position + 1, reviewIndex);
+    const pending = new Set(upcoming.filter(card => card.isReview).map(card => card.question));
+    const alternatives = upcoming.filter(card => card.question !== item.question && !pending.has(card.question));
+    let replacement = 0;
+    for (let i = position + 1; i < Math.min(reviewIndex, entries.length); i++) {
+      if (!entries[i].extraPractice || entries[i].question !== item.question) continue;
+      // Preserve the positions of other scheduled reviews.
+      if (alternatives.length) {
+        entries[i] = { ...alternatives[replacement++ % alternatives.length], extraPractice: true, reviewQueued: false };
+      } else {
+        entries.splice(i--, 1);
+      }
+    }
+    if (entries.length < reviewIndex) {
+      // Extend short decks with previously seen cards, least recently seen first.
+      const remaining = new Set(entries.slice(position).map(card => card.question));
+      const history = new Map();
+      for (let i = position - 1; i >= 0; i--) {
+        const card = entries[i];
+        if (!remaining.has(card.question) && !history.has(card.question)) {
+          history.set(card.question, card);
+        }
+      }
+      const practice = [...history.values()].reverse().concat(entries.slice(position + 1))
+        .filter(card => card.question !== item.question);
+      if (!practice.length) return;
+      let index = 0;
+      while (entries.length < reviewIndex) {
+        entries.push({ ...practice[index++ % practice.length], reviewQueued: false, isReview: false, extraPractice: true });
+      }
+    }
+    entries.splice(reviewIndex, 0, { ...item, isReview: true, extraPractice: false });
+    item.reviewQueued = true;
+    moveCard(1);
+  }
   function moveCard(direction, restart = false) {
     if (mode !== 'cards' || !entries.length) return;
     const destination = position + direction;
@@ -264,13 +302,8 @@
         reveal.setAttribute('aria-controls', answer.id);
         reveal.setAttribute('aria-expanded', String(revealed));
         root.append(reveal);
-        if (revealed) {
-          const review = button(item.reviewQueued ? 'Already scheduled' : 'Review later', () => {
-            // Leave up to five intervening cards, even near the end of the deck.
-            entries.splice(position + 6, 0, { ...item, isReview: true });
-            item.reviewQueued = true;
-            moveCard(1);
-          }, true);
+        if (revealed && entries.some(card => card.question !== item.question)) {
+          const review = button(item.reviewQueued ? 'Already scheduled' : 'Review later', () => scheduleReview(item), true);
           review.classList.add('card-reveal', 'card-review');
           review.disabled = !!item.reviewQueued;
           root.append(review);

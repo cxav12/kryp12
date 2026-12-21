@@ -218,3 +218,5 @@ body::after {
 .deck-list label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; background: white; border-radius: 10px; cursor: pointer; }
 .deck-list input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: var(--accent); }
 #card-topics button:disabled { opacity: .55; cursor: default; }
+
+#resume-cards, #reset-cards { margin-bottom: 12px; }

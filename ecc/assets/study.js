@@ -1,5 +1,23 @@
 (() => {
   'use strict';
+  const lastDeckKey = 'ecc-last-deck';
+  const sessionKey = slug => 'ecc-session-v1:' + slug;
+  const resume = document.querySelector('#resume-cards');
+  if (resume) {
+    window.addEventListener('pageshow', () => {
+      resume.hidden = true;
+      try {
+        const slug = localStorage.getItem(lastDeckKey);
+        if (slug === null) return;
+        const saved = JSON.parse(localStorage.getItem(sessionKey(slug)));
+        if (!saved?.cards?.length) return;
+        const link = resume.querySelector('a');
+        link.href = './?view=cards' + (slug ? '&topic=' + encodeURIComponent(slug) : '');
+        link.textContent = `Resume flashcards · ${saved.position + 1} of ${saved.cards.length}`;
+        resume.hidden = false;
+      } catch {}
+    });
+  }
   const search = document.querySelector('#search');
   if (search) {
     const filter = () => {
@@ -155,11 +173,53 @@
   });
   let cardOrder = 'random';
   try { cardOrder = localStorage.getItem('ecc-card-order') === 'ordered' ? 'ordered' : 'random'; } catch {}
-  function applyCardOrder() {
+  const slug = root.dataset.topic;
+  const selection = () => topics.map(topic => topic.slug).join(',');
+  function saveSession() {
+    if (mode !== 'cards' || !entries.length) return;
+    const warning = document.querySelector('#save-warning');
+    try {
+      const cards = entries.map(card => [card.source, !!card.reviewQueued, !!card.isReview, !!card.extraPractice]);
+      localStorage.setItem(sessionKey(slug), JSON.stringify({
+        deck: root.dataset.deck, selection: selection(), cards, position, revealed, cardOrder, shuffleScope
+      }));
+      localStorage.setItem(lastDeckKey, slug);
+      warning.hidden = true;
+    } catch { warning.hidden = false; }
+  }
+  function restoreSession(cards) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(sessionKey(slug)));
+      if (!saved || saved.deck !== root.dataset.deck || saved.selection !== selection() ||
+          !Number.isInteger(saved.position) || !saved.cards[saved.position]) return false;
+      const restored = saved.cards.map(([source, reviewQueued, isReview, extraPractice]) => {
+        if (!Number.isInteger(source) || !cards[source]) throw new Error('Invalid saved card');
+        return { ...cards[source], reviewQueued, isReview, extraPractice };
+      });
+      entries.splice(0, entries.length, ...restored);
+      position = saved.position;
+      revealed = saved.revealed;
+      cardOrder = saved.cardOrder;
+      shuffleScope = saved.shuffleScope;
+      return true;
+    } catch { return false; }
+  }
+  function applyCardOrder(restore = false) {
     if (mode !== 'cards') return;
     const cards = topics.flatMap(topic => topic.flashcards.map(item => ({ ...item, topicTitle: topic.title, status: topic.status })));
+    cards.forEach((card, source) => { card.source = source; });
+    if (restore && restoreSession(cards)) return;
     entries.splice(0, entries.length, ...(cardOrder === 'random' ? shuffleSelected(cards, 'flashcards') : cards));
   }
+  applyCardOrder(true);
+  document.querySelector('#reset-cards')?.addEventListener('click', () => {
+    if (!window.confirm('Restart this deck and clear its scheduled reviews?')) return;
+    position = 0;
+    revealed = false;
+    applyCardOrder();
+    studyOptions.open = false;
+    render(true);
+  });
   document.querySelectorAll('[name="card-order"]').forEach(option => {
     option.checked = option.value === cardOrder;
     option.addEventListener('change', () => {
@@ -168,7 +228,6 @@
       position = 0; revealed = false; applyCardOrder(); render();
     });
   });
-  applyCardOrder();
   document.querySelectorAll('[name="shuffle-scope"]').forEach(option => {
     option.checked = option.value === shuffleScope;
     option.addEventListener('change', () => {
@@ -280,6 +339,7 @@
   function button(text, action, secondary = false) { const b = el('button', text, secondary ? 'button secondary' : 'button'); b.type = 'button'; b.addEventListener('click', action); return b; }
   function heading(text) { const h = el('h2', text); h.tabIndex = -1; return h; }
   function render(focus = false) {
+    saveSession();
     root.replaceChildren();
     if (!entries.length) { root.append(heading('No practice material yet'), el('p', 'This topic has reference notes, but no questions yet. Choose another topic or return to the library.')); return; }
     if (finished) {

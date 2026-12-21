@@ -60,6 +60,7 @@ function eccLink(string $view, string $slug = ''): string { return './?' . http_
 <?php if ($missing): ?>
 <section class="panel"><h2>We couldn’t find that topic.</h2><p>It may have been moved or isn’t published yet.</p><a class="button" href="<?= eccLink('library') ?>">Open the library</a></section>
 <?php elseif ($view === 'library'): ?>
+<div id="resume-cards" hidden><a class="button" href="<?= eccLink('cards') ?>">Resume flashcards</a></div>
 <section aria-labelledby="page-title">
 <?php
 $query = '';
@@ -154,8 +155,10 @@ $stationName = eccStationCommunity($s);
 <?php if ($view === 'quiz'): ?><fieldset class="quiz-format"><legend>Question order</legend><label><input type="radio" name="quiz-order" value="ordered"> In order</label><label><input type="radio" name="quiz-order" value="random" checked> Random</label></fieldset><?php endif; ?>
 <?php if ($view === 'quiz'): ?><fieldset class="quiz-format"><legend>Answer style</legend><label><input type="radio" name="quiz-format" value="multiple" checked> Multiple choice</label><label><input type="radio" name="quiz-format" value="typed"> Type answer</label></fieldset><?php endif; ?>
 <fieldset class="quiz-format" id="shuffle-scope-field"><legend>Shuffle across topics</legend><label><input type="radio" name="shuffle-scope" value="all" checked> Mix all topics</label><label><input type="radio" name="shuffle-scope" value="topic"> Finish each topic</label></fieldset>
+<?php if ($view === 'cards'): ?><button type="button" class="button secondary" id="reset-cards">Restart deck</button><?php endif; ?>
 <button type="button" class="button" id="close-study-options">Done</button></div></details>
-<div id="study" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
+<p id="save-warning" class="notice" hidden>Progress couldn’t be saved on this device.</p>
+<div id="study" data-topic="<?= eccEscape($slug) ?>" data-deck="<?= hash('sha256', serialize(array_column($topic ? [$topic] : $topics, 'flashcards'))) ?>" class="panel study-panel" data-mode="<?= eccEscape($view) ?>"></div><noscript><p class="notice">Enable JavaScript to use interactive study tools. You can still read all <a href="<?= eccLink('library') ?>">reference topics</a>.</p></noscript>
 <script id="study-data" type="application/json"><?= json_encode(array_values($topic ? [$topic] : $topics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
 <?php if ($view === 'quiz'): ?><script id="quiz-topic-pool" type="application/json"><?= json_encode(array_values($topics), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script><?php endif; ?>
 <?php endif; ?>

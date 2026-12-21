@@ -111,19 +111,31 @@ if ($slug === 'fire-stations') {
 <noscript>Enable JavaScript to play the alphabet.</noscript>
 <?php endif; ?>
 </div>
-<?php if ($slug === 'fire-stations'): ?>
+<?php if (in_array($slug, ['fire-stations', 'battalion-2'], true)): ?>
 <section class="panel compact-station-panel" aria-label="Fire station list">
 <ul class="compact-station-list" role="list">
 <?php foreach ($referenceSections as $s):
 $stationNumber = explode(' — ', $s['heading'], 2)[0];
 $stationName = eccStationCommunity($s);
 ?>
-<li><div class="compact-station-identity"><strong><?= eccEscape($stationNumber) ?></strong><?php if ($stationName !== ''): ?><span>— <?= eccEscape($stationName) ?></span><?php endif; ?></div><span class="compact-station-battalion"><?= eccEscape($s['battalion']) ?></span></li>
+<li>
+<?php if ($slug === 'battalion-2'): ?><details class="station-details"><summary><?php endif; ?>
+<span class="compact-station-identity"><strong><?= eccEscape($stationNumber) ?></strong><?php if ($stationName !== ''): ?><span>— <?= eccEscape($stationName) ?></span><?php endif; ?></span>
+<?php if ($slug === 'battalion-2'): ?>
+</summary>
+<dl class="reference-grid">
+<?php foreach ($s['items'] as $item): if ($item['label'] === 'Community') continue; ?>
+<div><dt><?= eccEscape($item['label']) ?></dt><dd><?= eccEscape($item['text']) ?></dd></div>
+<?php endforeach; ?>
+</dl></details>
+<?php else: ?>
+<span class="compact-station-battalion"><?= eccEscape($s['battalion']) ?></span>
+<?php endif; ?>
+</li>
 <?php endforeach; ?>
 </ul>
 </section>
-<?php endif; ?>
-<?php if ($slug !== 'fire-stations'): ?>
+<?php else: ?>
 <div class="topic-layout"><article>
 <?php foreach ($referenceSections as $s): ?>
 <section class="panel reference-section"><h2><?= eccEscape($s['heading']) ?></h2><?php if (isset($s['text'])): ?><p><?= nl2br(eccEscape($s['text'])) ?></p><?php endif; ?><?php if ($highwayCompact && !empty($s['items'])): ?>

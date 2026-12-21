@@ -220,3 +220,11 @@ body::after {
 #card-topics button:disabled { opacity: .55; cursor: default; }
 
 #resume-cards, #reset-cards { margin-bottom: 12px; }
+
+.compact-station-list li:has(.station-details) { display: block; padding: 0 4px; }
+.station-details { grid-column: 1 / -1; min-width: 0; }
+.station-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 10px 0; cursor: pointer; }
+.station-details summary::-webkit-details-marker { display: none; }
+.station-details summary::after { content: '+'; color: var(--accent); font-size: 1.2rem; }
+.station-details[open] summary::after { content: '−'; }
+.station-details .reference-grid { margin: 0 0 14px; overflow-wrap: anywhere; }

@@ -64,6 +64,34 @@ function eccLoadTopics(?string $directory = null): array {
             ];
         }
     }
+    if (isset($topics['fire-stations']) && !isset($topics['battalion-chief-locations'])) {
+        $stations = $topics['fire-stations'];
+        $locations = $chiefCards = [];
+        foreach ($stations['sections'] as $station) {
+            $fields = array_column($station['items'] ?? [], 'text', 'label');
+            if (!preg_match('/\bBC7[0-9]{2}\b/', $fields['Additional info'] ?? '', $match)) continue;
+            $chief = $match[0];
+            $name = explode(' — ', $station['heading'])[0];
+            $locations[$chief] = [
+                'heading' => "$chief — $name",
+                'items' => array_values(array_filter($station['items'], fn($item) => $item['label'] !== 'Additional info')),
+            ];
+            $chiefCards[$chief] = [
+                'question' => "Which station houses $chief?",
+                'answer' => $name . ' · ' . $fields['Community'],
+            ];
+        }
+        if ($locations) {
+            ksort($locations);
+            ksort($chiefCards);
+            $topics['battalion-chief-locations'] = [
+                'id' => 'battalion-chief-locations', 'slug' => 'battalion-chief-locations',
+                'title' => 'Battalion Chief Locations', 'category' => $stations['category'],
+                'status' => $stations['status'], 'sections' => array_values($locations),
+                'flashcards' => array_values($chiefCards), 'quiz' => [], 'subsetOf' => 'fire-stations',
+            ];
+        }
+    }
     uasort($topics, function ($a, $b) { return strcasecmp($a['title'], $b['title']); });
     return $topics;
 }
